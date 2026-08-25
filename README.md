@@ -18,9 +18,37 @@ npm run build        # production build into dist/
 npm run preview      # serve the production build
 ```
 
-To use it on a tablet: run `npm run build`, serve `dist/` from any static host,
-open it in the tablet browser and choose **Add to Home Screen**. It installs as
-a standalone app and works with no connection after the first load.
+### On the tablet
+
+The app is deployed to GitHub Pages on every push to the default branch:
+
+**https://nasriqraduan.github.io/Nuha-App/**
+
+Open that on the tablet and choose **Add to Home Screen** (Safari: Share → Add to
+Home Screen; Chrome: ⋮ → Install app). It gets its own icon, opens fullscreen
+with no browser chrome, and **works with no connection** after the first load.
+
+### Deploying elsewhere
+
+```bash
+BASE_PATH=/some-sub-path/ npm run build     # omit BASE_PATH for a domain root
+```
+
+Then serve `dist/` from any static host. Offline support needs **HTTPS or
+localhost** — browsers refuse to register a service worker on a plain LAN
+address, so `--host` over Wi-Fi is fine for testing but will not install.
+
+Two things make the offline cache actually work, and both are easy to break:
+
+- **The build output is precached.** The JS and CSS have content hashes in their
+  names, so `public/sw.js` cannot know them; the `precacheServiceWorker` plugin in
+  `vite.config.ts` stamps the real list in at build time. Without it the first
+  visit fetches those files *before* the worker controls the page, they never get
+  cached, and the next offline launch is a blank screen.
+- **Cache lookups pass `ignoreVary`.** Vite marks its bundles `crossorigin`, so
+  the browser sends an `Origin` header and most static hosts reply with
+  `Vary: Origin`. The precache requests carry no `Origin`, so a strict match
+  misses every asset — fully cached, still blank.
 
 ---
 
@@ -131,6 +159,22 @@ All progress lives in `localStorage` on the device. Nothing is sent anywhere;
 there is no account, no network call, and no analytics.
 
 ---
+
+## Deployment
+
+`.github/workflows/deploy.yml` builds with `BASE_PATH=/Nuha-App/` and publishes
+`dist/` to GitHub Pages on every push to `claude/math-app-kids-learning-mhx8jg`
+(the repo's default branch). It can also be run manually from the Actions tab.
+
+**One-time setup:** in **Settings → Pages → Build and deployment**, set
+**Source** to **GitHub Actions**. This cannot be automated — the workflow's
+`GITHUB_TOKEN` is not permitted to create a Pages site, so `configure-pages`
+fails with *"Resource not accessible by integration"* until it is enabled by
+hand. Re-run the workflow afterwards and it will publish.
+
+If the repository is ever renamed, update `BASE_PATH` in that workflow to match
+the new project path — everything else derives its URLs from
+`import.meta.env.BASE_URL` and needs no change.
 
 ## Project layout
 
