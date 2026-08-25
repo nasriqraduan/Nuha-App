@@ -1,0 +1,443 @@
+/* ============================================================
+   Nuha's Bakery — design system
+   Warm patisserie palette, oversized touch targets, no sharp
+   edges. Everything sized for a 5-year-old's finger on a tablet.
+   ============================================================ */
+
+@import url('https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Fredoka:wght@400;500;600;700&display=swap');
+
+:root {
+  /* --- surfaces --- */
+  --cream:      #FFF6E9;
+  --cream-deep: #FFEBD1;
+  --icing:      #FFFFFF;
+  --counter:    #F6E0C4;
+
+  /* --- flavours (semantic accents) --- */
+  --strawberry: #FF6B8A;
+  --strawberry-dark: #E04E6E;
+  --caramel:    #F2A54A;
+  --caramel-dark:#D4842A;
+  --mint:       #4ECDC4;
+  --mint-dark:  #2FA9A0;
+  --blueberry:  #7C6BE8;
+  --blueberry-dark:#5F4FCC;
+  --lemon:      #FFD93D;
+  --lemon-dark: #C79A00;
+  --leaf:       #6FBF5A;
+  --leaf-dark:  #4C9439;
+  --grape:      #C86BD8;
+  --grape-dark: #A247B2;
+  --chocolate:  #6B4A34;
+  --cocoa:      #A9805F;
+  --cocoa-dark: #7A5539;
+
+  /* --- feedback --- */
+  --yes:        #3FBF6F;
+  --yes-dark:   #2E9B56;
+  --oops:       #FF9F68;
+
+  /* --- text --- */
+  --ink:        #4A3324;
+  --ink-soft:   #8C7461;
+  --on-dark:    #FFF9F0;
+
+  /* --- geometry --- */
+  --r-sm: 14px;
+  --r-md: 22px;
+  --r-lg: 32px;
+  --r-xl: 44px;
+  --tap: 76px;              /* minimum interactive size */
+
+  /* --- depth: candy-style solid drop shadows, no blur haze --- */
+  --lift-1: 0 4px 0 rgba(107,74,52,.18);
+  --lift-2: 0 6px 0 rgba(107,74,52,.20), 0 12px 24px rgba(107,74,52,.14);
+  --lift-3: 0 10px 0 rgba(107,74,52,.18), 0 20px 40px rgba(107,74,52,.18);
+
+  --font-display: 'Baloo 2', 'Trebuchet MS', system-ui, sans-serif;
+  --font-body: 'Fredoka', 'Trebuchet MS', system-ui, sans-serif;
+}
+
+* { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+html, body, #root { height: 100%; }
+
+body {
+  margin: 0;
+  font-family: var(--font-body);
+  color: var(--ink);
+  background: var(--cream);
+  overflow: hidden;
+  overscroll-behavior: none;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-font-smoothing: antialiased;
+}
+
+button { font-family: inherit; border: none; background: none; cursor: pointer; color: inherit; }
+
+/* ============================================================
+   App frame — fills the screen, respects notches
+   ============================================================ */
+.app {
+  position: relative;
+  height: 100%;
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: env(safe-area-inset-top) env(safe-area-inset-right)
+           env(safe-area-inset-bottom) env(safe-area-inset-left);
+  background:
+    radial-gradient(1200px 600px at 50% -10%, var(--cream-deep), transparent 70%),
+    var(--cream);
+}
+
+/* wallpaper of faint bakery dots */
+.app::before {
+  content: '';
+  position: absolute; inset: 0;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(255,107,138,.07) 0 10px, transparent 11px),
+    radial-gradient(circle at 70% 65%, rgba(78,205,196,.07) 0 8px, transparent 9px),
+    radial-gradient(circle at 45% 85%, rgba(242,165,74,.07) 0 12px, transparent 13px);
+  background-size: 260px 260px;
+  pointer-events: none;
+}
+
+.screen {
+  position: relative;
+  flex: 1;
+  min-height: 0;
+  display: flex;
+  flex-direction: column;
+  animation: screen-in .34s cubic-bezier(.22,1.2,.36,1) both;
+}
+@keyframes screen-in {
+  from { opacity: 0; transform: translateY(14px) scale(.985); }
+  to   { opacity: 1; transform: none; }
+}
+
+/* ============================================================
+   Buttons — chunky, pressable, with a solid "candy shell" edge
+   ============================================================ */
+.btn {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: .5em;
+  min-height: var(--tap);
+  padding: 0 28px;
+  border-radius: var(--r-lg);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.35rem;
+  letter-spacing: .01em;
+  color: var(--on-dark);
+  background: var(--strawberry);
+  box-shadow: 0 6px 0 var(--strawberry-dark), 0 10px 20px rgba(107,74,52,.18);
+  transition: transform .12s cubic-bezier(.34,1.56,.64,1), box-shadow .12s, filter .12s;
+}
+.btn:active:not(:disabled) { transform: translateY(5px); box-shadow: 0 1px 0 var(--strawberry-dark); }
+.btn:disabled { opacity: .45; filter: grayscale(.4); box-shadow: 0 4px 0 rgba(0,0,0,.12); }
+.btn--mint    { background: var(--mint);      box-shadow: 0 6px 0 var(--mint-dark), 0 10px 20px rgba(107,74,52,.18); }
+.btn--mint:active:not(:disabled)    { box-shadow: 0 1px 0 var(--mint-dark); }
+.btn--caramel { background: var(--caramel);   box-shadow: 0 6px 0 var(--caramel-dark), 0 10px 20px rgba(107,74,52,.18); }
+.btn--caramel:active:not(:disabled) { box-shadow: 0 1px 0 var(--caramel-dark); }
+.btn--berry   { background: var(--blueberry); box-shadow: 0 6px 0 var(--blueberry-dark), 0 10px 20px rgba(107,74,52,.18); }
+.btn--berry:active:not(:disabled)   { box-shadow: 0 1px 0 var(--blueberry-dark); }
+.btn--ghost   { background: var(--icing); color: var(--ink); box-shadow: 0 5px 0 rgba(107,74,52,.16); }
+.btn--ghost:active:not(:disabled)   { box-shadow: 0 1px 0 rgba(107,74,52,.16); }
+.btn--jumbo   { min-height: 96px; font-size: 1.9rem; padding: 0 48px; border-radius: var(--r-xl); }
+
+/* small round icon button (back, sound, parent) */
+.icon-btn {
+  width: 58px; height: 58px;
+  display: grid; place-items: center;
+  border-radius: 50%;
+  background: var(--icing);
+  font-size: 1.5rem;
+  box-shadow: var(--lift-1);
+  transition: transform .12s;
+  flex: none;
+}
+.icon-btn:active { transform: scale(.9); }
+
+/* ============================================================
+   Cards & panels
+   ============================================================ */
+.card {
+  background: var(--icing);
+  border-radius: var(--r-lg);
+  box-shadow: var(--lift-2);
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 16px;
+  flex: none;
+  z-index: 5;
+}
+.topbar__spacer { flex: 1; }
+.topbar__title {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 1.35rem;
+  color: var(--chocolate);
+  text-align: center;
+}
+
+/* ============================================================
+   Typography helpers
+   ============================================================ */
+.display { font-family: var(--font-display); font-weight: 800; line-height: 1.1; }
+.h1 { font-family: var(--font-display); font-weight: 800; font-size: clamp(1.9rem, 5.5vw, 3rem); line-height: 1.08; margin: 0; }
+.h2 { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.4rem, 4vw, 2rem); margin: 0; }
+.sub { color: var(--ink-soft); font-size: 1.05rem; margin: 0; }
+.tiny { font-size: .82rem; color: var(--ink-soft); letter-spacing: .04em; text-transform: uppercase; font-weight: 600; }
+
+/* second-language echo under the main prompt */
+.echo { display: block; font-size: .62em; font-weight: 600; opacity: .62; margin-top: .25em; font-family: var(--font-body); }
+
+/* ============================================================
+   Bakery item tokens (the countable things)
+   ============================================================ */
+.token {
+  display: grid;
+  place-items: center;
+  font-size: var(--token-size, 3.2rem);
+  line-height: 1;
+  filter: drop-shadow(0 4px 3px rgba(107,74,52,.22));
+  animation: token-pop .38s cubic-bezier(.34,1.56,.64,1) both;
+  animation-delay: var(--d, 0ms);
+  transition: transform .16s, filter .16s;
+}
+@keyframes token-pop {
+  from { opacity: 0; transform: scale(.3) rotate(-18deg); }
+  to   { opacity: 1; transform: scale(1) rotate(0); }
+}
+.token--tappable { cursor: pointer; }
+.token--counted  { transform: scale(.88); filter: drop-shadow(0 2px 2px rgba(107,74,52,.2)) saturate(.35) brightness(1.12); }
+.token--counted::after { content: ''; }
+.token--ghost    { opacity: .26; filter: grayscale(1); }
+.token--leaving  { animation: token-eat .45s cubic-bezier(.5,0,.75,0) forwards; }
+@keyframes token-eat {
+  to { opacity: 0; transform: scale(.2) translateY(-30px) rotate(25deg); }
+}
+
+.token-wrap { position: relative; display: grid; place-items: center; }
+.token-badge {
+  position: absolute; top: -6px; right: -6px;
+  min-width: 30px; height: 30px; padding: 0 6px;
+  border-radius: 15px;
+  background: var(--mint);
+  color: #fff;
+  font-family: var(--font-display); font-weight: 800; font-size: 1rem;
+  display: grid; place-items: center;
+  box-shadow: 0 3px 0 var(--mint-dark);
+  animation: token-pop .3s cubic-bezier(.34,1.56,.64,1) both;
+}
+
+/* ============================================================
+   Trays / plates that hold groups of items
+   ============================================================ */
+.tray {
+  position: relative;
+  background: var(--counter);
+  border-radius: var(--r-md);
+  box-shadow: inset 0 -6px 0 rgba(107,74,52,.10), var(--lift-1);
+  padding: 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-content: center;
+  justify-content: center;
+  gap: 10px 14px;
+  min-height: 110px;
+}
+.tray--plain { background: transparent; box-shadow: none; }
+.tray--pick  { transition: transform .14s, box-shadow .14s; cursor: pointer; }
+.tray--pick:active { transform: scale(.97); }
+.tray--chosen { outline: 6px solid var(--mint); outline-offset: 4px; }
+
+/* ten-frame: the Singapore/CPA workhorse for subitising */
+.ten-frame {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 6px;
+  background: var(--chocolate);
+  padding: 8px;
+  border-radius: var(--r-md);
+  box-shadow: var(--lift-2);
+}
+.ten-frame--twenty { grid-template-rows: repeat(4, 1fr); }
+.ten-frame__cell {
+  aspect-ratio: 1;
+  background: var(--icing);
+  border-radius: 10px;
+  display: grid;
+  place-items: center;
+  min-width: 54px;
+}
+
+/* ============================================================
+   Answer choice buttons (numerals, words, pictures)
+   ============================================================ */
+.choices {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  justify-content: center;
+  align-items: stretch;
+}
+.choice {
+  position: relative;
+  min-width: var(--tap);
+  min-height: var(--tap);
+  padding: 12px 22px;
+  border-radius: var(--r-md);
+  background: var(--icing);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: 2.4rem;
+  color: var(--chocolate);
+  display: grid;
+  place-items: center;
+  box-shadow: 0 6px 0 rgba(107,74,52,.16), 0 10px 18px rgba(107,74,52,.10);
+  transition: transform .13s cubic-bezier(.34,1.56,.64,1), box-shadow .13s, background .2s;
+  animation: token-pop .3s cubic-bezier(.34,1.56,.64,1) both;
+  animation-delay: var(--d, 0ms);
+}
+.choice:active:not(:disabled) { transform: translateY(4px); box-shadow: 0 2px 0 rgba(107,74,52,.16); }
+.choice--pic { font-size: 3rem; padding: 14px 20px; }
+.choice--word { font-size: 1.5rem; padding: 16px 26px; }
+.choice--right {
+  background: var(--yes); color: #fff;
+  box-shadow: 0 6px 0 var(--yes-dark);
+  animation: cheer .5s cubic-bezier(.34,1.56,.64,1);
+}
+.choice--wrong {
+  background: var(--oops); color: #fff;
+  box-shadow: 0 6px 0 #E07A45;
+  animation: wobble .42s ease;
+}
+.choice--dimmed { opacity: .3; }
+@keyframes cheer {
+  0%{transform:scale(1)} 40%{transform:scale(1.16) rotate(-3deg)} 100%{transform:scale(1)}
+}
+@keyframes wobble {
+  0%,100%{transform:translateX(0)} 20%{transform:translateX(-10px)}
+  40%{transform:translateX(9px)} 60%{transform:translateX(-6px)} 80%{transform:translateX(4px)}
+}
+
+/* ============================================================
+   Stars
+   ============================================================ */
+.stars { display: inline-flex; gap: 6px; align-items: center; }
+.star { font-size: 1.5rem; line-height: 1; filter: drop-shadow(0 2px 2px rgba(107,74,52,.25)); }
+.star--off { filter: grayscale(1) opacity(.32); }
+.star--pop { animation: star-drop .55s cubic-bezier(.34,1.7,.5,1) both; animation-delay: var(--d,0ms); }
+@keyframes star-drop {
+  0%   { opacity: 0; transform: translateY(-70px) scale(2.4) rotate(-40deg); }
+  60%  { opacity: 1; transform: translateY(6px) scale(.88) rotate(8deg); }
+  100% { opacity: 1; transform: none; }
+}
+
+/* ============================================================
+   Progress pips across the top of a level
+   ============================================================ */
+.pips { display: flex; gap: 7px; align-items: center; }
+.pip {
+  width: 15px; height: 15px; border-radius: 50%;
+  background: rgba(107,74,52,.16);
+  transition: background .3s, transform .3s;
+}
+.pip--done { background: var(--yes); transform: scale(1.12); }
+.pip--miss { background: var(--oops); }
+.pip--now  { background: var(--caramel); transform: scale(1.35); box-shadow: 0 0 0 5px rgba(242,165,74,.25); }
+
+/* ============================================================
+   Mascot speech bubble
+   ============================================================ */
+.bubble {
+  position: relative;
+  background: var(--icing);
+  border-radius: var(--r-md);
+  padding: 16px 22px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.35rem;
+  color: var(--ink);
+  box-shadow: var(--lift-2);
+  max-width: 34ch;
+  text-align: center;
+}
+.bubble::after {
+  content: '';
+  position: absolute;
+  left: 34px; bottom: -13px;
+  border: 14px solid transparent;
+  border-top-color: var(--icing);
+  border-bottom: 0;
+  filter: drop-shadow(0 3px 0 rgba(107,74,52,.10));
+}
+.bubble--center::after { left: 50%; transform: translateX(-50%); }
+
+/* ============================================================
+   Motion utilities
+   ============================================================ */
+.bob   { animation: bob 3.2s ease-in-out infinite; }
+@keyframes bob { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-9px)} }
+.sway  { animation: sway 4s ease-in-out infinite; transform-origin: 50% 90%; }
+@keyframes sway { 0%,100%{transform:rotate(-2.5deg)} 50%{transform:rotate(2.5deg)} }
+.pulse { animation: pulse 1.6s ease-in-out infinite; }
+@keyframes pulse { 0%,100%{transform:scale(1)} 50%{transform:scale(1.06)} }
+
+/* full-screen celebration overlay */
+.confetti {
+  position: fixed; inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+  z-index: 60;
+}
+.confetti i {
+  position: absolute;
+  top: -8%;
+  font-size: 1.7rem;
+  animation: fall var(--dur,2.4s) linear var(--delay,0s) forwards;
+}
+@keyframes fall {
+  to { transform: translateY(115vh) rotate(var(--spin, 540deg)); opacity: .1; }
+}
+
+/* screen-flash on a correct answer */
+.flash-yes {
+  position: fixed; inset: 0; pointer-events: none; z-index: 55;
+  background: radial-gradient(circle at 50% 60%, rgba(63,191,111,.30), transparent 62%);
+  animation: flash .5s ease-out forwards;
+}
+@keyframes flash { from{opacity:1} to{opacity:0} }
+
+/* ============================================================
+   Scroll areas
+   ============================================================ */
+.scroll {
+  flex: 1;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: thin;
+}
+.scroll::-webkit-scrollbar { width: 10px; }
+.scroll::-webkit-scrollbar-thumb { background: rgba(107,74,52,.22); border-radius: 5px; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: .01ms !important;
+  }
+}
