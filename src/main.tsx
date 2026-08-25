@@ -13,7 +13,10 @@ createRoot(document.getElementById('root')!).render(
    tablet with no connection — long car journeys included. */
 if ('serviceWorker' in navigator && import.meta.env.PROD) {
   window.addEventListener('load', () => {
-    navigator.serviceWorker.register('/sw.js').catch(() => {
+    // BASE_URL keeps this correct whether the app is served from a
+    // domain root or a GitHub Pages project sub-path.
+    const base = import.meta.env.BASE_URL;
+    navigator.serviceWorker.register(`${base}sw.js`, { scope: base }).catch(() => {
       /* offline support is a bonus, never a requirement */
     });
   });
